@@ -1,7 +1,12 @@
 import { createClient } from '@supabase/supabase-js'
 
-const SUPABASE_URL = 'https://yeemxbrusfesosvwlmulb.supabase.co'
-const SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InllZW14YnJ1c2Zlc292d2xtdWxiIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODcxNTEwOCwiZXhwIjoyMDk0MjkxMTA4fQ.-MRx1No58JxRMl-cTsDMtq8lcGfg0h_ooVwNUPe7BgA'
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? 'https://yeemxbrusfesosvwlmulb.supabase.co'
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
+
+if (!SERVICE_KEY) {
+  console.error('Falta SUPABASE_SERVICE_ROLE_KEY. Ejecuta: SUPABASE_SERVICE_ROLE_KEY=... node scripts/seed-users.mjs')
+  process.exit(1)
+}
 
 const supabase = createClient(SUPABASE_URL, SERVICE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false }
